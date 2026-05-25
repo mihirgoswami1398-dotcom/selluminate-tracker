@@ -8,7 +8,18 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejec
 const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || 'changeme';
 const ACTIVE_SECONDS     = 90;
 
-app.use(cors({ origin: ['https://www.selluminate.com', 'https://selluminate.com'] }));
+app.use(cors({
+  origin: ['https://www.selluminate.com', 'https://selluminate.com'],
+  credentials: true,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'x-dashboard-password'],
+}));
+app.options('*', cors({
+  origin: ['https://www.selluminate.com', 'https://selluminate.com'],
+  credentials: true,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'x-dashboard-password'],
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
